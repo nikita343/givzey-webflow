@@ -25,9 +25,9 @@
 .dj-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 26px;font-size:12px;font-weight:500;letter-spacing:.02em}
 .dj-eyebrow .dj-icon{width:20px;height:20px;flex:0 0 20px;border-radius:6px}
 .dj-eyebrow .dj-icon svg{width:17px;height:17px}
-.dj-h{margin:0 0 27px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:400;letter-spacing:-.06em;font-size:clamp(40px,4.35vw,70px);line-height:1.035;color:var(--dj-ink)}
-.dj-h.is-lead{font-size:clamp(42px,5.2vw,88px)}
-.dj-body{max-width:350px;margin:0;font-size:clamp(15px,1.25vw,19px);font-weight:400;line-height:1.65;letter-spacing:-.018em;color:var(--dj-ink)}
+.dj-h{margin:0 0 27px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;letter-spacing:-.02em;font-size:3.5rem;line-height:1.1;color:var(--dj-ink)}
+.dj-h.is-lead{font-size:3.5rem}
+.dj-body{max-width:none;margin:0;font-size:1.125rem;font-weight:400;line-height:1.4;letter-spacing:normal;color:var(--dj-ink)}
 
 .dj-icon{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:linear-gradient(#66dd76,#28b849);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06)}
 .dj-icon svg{width:21px;height:21px;fill:#fff}
@@ -37,7 +37,7 @@
 .dj-icon .dj-stroke{fill:none;stroke:#388ced;stroke-width:1.2}
 .dj-icon.is-card .dj-stroke{stroke:#6781b1}
 
-.dj-notes{position:absolute;left:57%;top:44%;width:clamp(290px,28vw,405px);z-index:3}
+.dj-notes{position:absolute;left:57%;top:44%;width:26rem;z-index:3}
 .dj-note{position:absolute;left:0;top:0;width:100%;padding:21px 23px 18px;border-radius:24px;background:rgba(255,255,255,.8);box-shadow:0 24px 44px rgba(0,0,0,.15),inset 0 2px 1px #fff,0 0 0 1px rgba(255,255,255,.5);-webkit-backdrop-filter:blur(24px) saturate(1.15);backdrop-filter:blur(24px) saturate(1.15);opacity:0;visibility:hidden;pointer-events:none;transform:translate(15px,calc(-50% + 48px)) scale(.94);transform-origin:80% 70%;transition:opacity .32s ease,transform .62s cubic-bezier(.18,.85,.25,1),visibility .32s}
 .dj-note.is-on{opacity:1;visibility:visible;transform:translate(0,-50%) scale(1)}
 .dj-note_meta{display:flex;align-items:center;gap:9px;margin-bottom:15px;font-size:11px;letter-spacing:.02em}
@@ -51,7 +51,7 @@
 .dj-link_title{display:block;font-size:12px;font-weight:550;line-height:1.4}
 .dj-link_sub{display:block;margin-top:3px;font-size:10px}
 /* summer: one folded sheet instead of a notification */
-.dj-note.is-card{padding:30px 34px 28px;border-radius:2px;background:linear-gradient(180deg,#fffdf7 0%,#faf7ef 46%,#f0ece3 49.8%,#fffdf8 50.5%,#faf8f1 56%,#f8f5ed 100%);box-shadow:0 23px 38px rgba(20,24,36,.2),0 3px 7px rgba(20,24,36,.12),inset 0 0 0 1px rgba(106,94,71,.1);-webkit-backdrop-filter:none;backdrop-filter:none;color:#28384c;font-size:clamp(23px,2.15vw,31px);line-height:1.25;transform:translate(15px,calc(-50% + 48px)) rotate(-3deg) scale(.94)}
+.dj-note.is-card{padding:30px 34px 28px;border-radius:2px;background:linear-gradient(180deg,#fffdf7 0%,#faf7ef 46%,#f0ece3 49.8%,#fffdf8 50.5%,#faf8f1 56%,#f8f5ed 100%);box-shadow:0 23px 38px rgba(20,24,36,.2),0 3px 7px rgba(20,24,36,.12),inset 0 0 0 1px rgba(106,94,71,.1);-webkit-backdrop-filter:none;backdrop-filter:none;color:#28384c;font-size:1.75rem;line-height:1.25;transform:translate(15px,calc(-50% + 48px)) rotate(-3deg) scale(.94)}
 .dj-note.is-card.is-on{transform:translate(0,-50%) rotate(-3deg) scale(1)}
 .dj-note.is-card::before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(120,110,90,.15);box-shadow:0 1px 0 rgba(255,255,255,.85);pointer-events:none}
 .dj-letter{position:relative}
@@ -62,7 +62,7 @@
 .dj-letter.is-message .dj-letter-img,.dj-letter.is-signature .dj-letter-img{height:2.5em}
 
 .dj-timeline{position:absolute;left:5.5%;right:5.5%;bottom:41px;z-index:4}
-.dj-timeline::before{content:'';position:absolute;z-index:-1;inset:-130px -6.2vw -45px;pointer-events:none;background:linear-gradient(0deg,rgba(245,247,250,.96) 0%,rgba(245,247,250,.88) 22%,rgba(245,247,250,.62) 43%,rgba(245,247,250,.3) 64%,rgba(245,247,250,.08) 83%,rgba(245,247,250,0) 100%)}
+.dj-timeline::before{content:'';position:absolute;z-index:-1;inset:-130px -6rem -45px;pointer-events:none;background:linear-gradient(0deg,rgba(245,247,250,.96) 0%,rgba(245,247,250,.88) 22%,rgba(245,247,250,.62) 43%,rgba(245,247,250,.3) 64%,rgba(245,247,250,.08) 83%,rgba(245,247,250,0) 100%)}
 .dj-seasons{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:16px}
 .dj-season{justify-self:start;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
 .dj-track{position:relative;height:2px;background:var(--dj-line)}
@@ -141,3 +141,19 @@ html.wf-design-mode .dj-artwork{position:absolute;top:0;left:0;right:0;height:10
   html.wf-design-mode .dj-copy{height:auto}
   html.wf-design-mode .dj-notes{padding-top:48px;max-width:none}
 }
+
+/* Dec 2026 (client tracker): the handwritten card is the real card: white stock, blue pen, the whole note as one image
+   in the "message" slot. A letter replaces the mailbox behind it. */
+.section_dj .dj-note.is-card{width:30rem;margin-left:-2rem;background:#fff;color:#1b287a}
+.section_dj .dj-note.is-card::before{display:none}
+.section_dj .dj-note.is-card .dj-letter.is-greeting,.section_dj .dj-note.is-card .dj-letter.is-signature{display:none}
+.section_dj .dj-note.is-card .dj-letter.is-message{margin-bottom:0}
+.section_dj .dj-note.is-card .dj-letter.is-message .dj-letter-img{width:100%;max-width:none;height:auto}
+.dj-photo.is-mailbox img{left:0;top:0;width:100%;height:100%;object-position:center;filter:blur(2px);transform:none}
+.section_dj .dj-photo.is-mailbox{background:var(--dj-paper,#f5f7fa)}
+.section_dj .dj-note.is-card::after{background:#fff}
+/* desktop: the envelope sits behind the card, anchored to the content container (--dj-inset comes from the site head code) */
+@media (min-width:901px){html:not(.wf-design-mode) .section_dj .dj-photo.is-mailbox img{left:calc(var(--dj-inset,5.5%) + 56rem);top:54%;width:48rem;height:auto;object-fit:contain;filter:brightness(1.1);transform:translateY(-50%);-webkit-mask-image:radial-gradient(ellipse 36% 60% at 33% 52%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 36% 60% at 33% 52%,#000 50%,transparent 100%)}}
+@media (max-width:900px){.section_dj .dj-note.is-card{width:100%;margin-left:0}}
+@media (max-width:600px){.dj-photo.is-mailbox img{object-position:62% center;filter:blur(2px)}}
+html.wf-design-mode .section_dj .dj-note.is-card{width:auto;margin-left:0}
