@@ -150,6 +150,10 @@ html.wf-design-mode .dj-artwork{position:absolute;top:0;left:0;right:0;height:10
 .section_dj .dj-note.is-card .dj-letter.is-message{margin-bottom:0}
 .section_dj .dj-note.is-card .dj-letter.is-message .dj-letter-img{width:100%;max-width:none;height:auto}
 .dj-photo.is-mailbox img{left:0;top:0;width:100%;height:100%;object-position:center;filter:blur(2px);transform:none}
+.section_dj .dj-photo.is-mailbox{background:var(--dj-paper,#f5f7fa)}
+.section_dj .dj-note.is-card::after{background:#fff}
+/* desktop: the envelope sits behind the card, anchored to the content container (--dj-inset comes from the site head code) */
+@media (min-width:901px){html:not(.wf-design-mode) .section_dj .dj-photo.is-mailbox img{left:calc(var(--dj-inset,5.5%) + 56rem);top:54%;width:48rem;height:auto;object-fit:contain;filter:brightness(1.1);transform:translateY(-50%);-webkit-mask-image:radial-gradient(ellipse 36% 60% at 33% 52%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 36% 60% at 33% 52%,#000 50%,transparent 100%)}}
 @media (max-width:900px){.section_dj .dj-note.is-card{width:100%;margin-left:0}}
 @media (max-width:600px){.dj-photo.is-mailbox img{object-position:62% center;filter:blur(2px)}}
 html.wf-design-mode .section_dj .dj-note.is-card{width:auto;margin-left:0}
