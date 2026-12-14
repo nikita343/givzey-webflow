@@ -19,7 +19,7 @@ export function initStats() {
   if (REDUCED) return;
   document.querySelectorAll('.home-stats_number').forEach(el => countUp(el));
   const cards = gsap.utils.toArray('.home-stats_card');
-  if (cards.length) gsap.from(cards, { opacity: 0, filter: 'blur(12px)', duration: 1.1, ease: 'power3.out', stagger: .12, scrollTrigger: { trigger: '.home-stats_component', start: 'top 80%', once: true } });
+  if (cards.length) gsap.from(cards, { opacity: 0, filter: 'blur(8px)', duration: .65, ease: 'power3.out', stagger: .07, scrollTrigger: { trigger: '.home-stats_component', start: 'top 80%', once: true } });
 
   // chart: bars rise like ink filling a vial, then the milestone tooltip appears
   const chart = document.querySelector('.stats-chart');
@@ -53,7 +53,7 @@ export function initStory() {
   const photo = inner.querySelector('.home-story_photo');
   if (photo) gsap.fromTo(photo, { scale: 1.12, yPercent: -3 }, { scale: 1, yPercent: 3, ease: 'none', scrollTrigger: { trigger: inner, start: 'top bottom', end: 'bottom top', scrub: true } });
   const logo = inner.querySelector('.home-story_logo');
-  if (logo) gsap.from(logo, { opacity: 0, filter: 'blur(14px)', duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: logo, start: 'top 85%', once: true } });
+  if (logo) gsap.from(logo, { opacity: 0, filter: 'blur(8px)', duration: .8, ease: 'power2.out', scrollTrigger: { trigger: logo, start: 'top 85%', once: true } });
 }
 
 export function initCta({ instant = false } = {}) {

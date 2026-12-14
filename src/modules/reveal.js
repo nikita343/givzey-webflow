@@ -20,8 +20,8 @@ export function headingBleed(el, { delay = 0, trigger = el, start = 'top 85%', l
   const tl = gsap.timeline({ paused: !!trigger, delay });
   const grad = [...el.querySelectorAll('.home-hero_heading-gradient')];
   const units = [...grad, ...split.words].sort((a, b) => a.compareDocumentPosition(b) & 2 ? 1 : -1);
-  tl.from(units, { opacity: 0, filter: 'blur(14px)', duration: 1.1, ease: 'power3.out', stagger: .055 }, 0);
-  if (words.length) tl.from(words, { color: from, duration: 1.4, ease: 'power2.out', stagger: .055, clearProps: 'color' }, 0);
+  tl.from(units, { opacity: 0, filter: 'blur(8px)', duration: .65, ease: 'power3.out', stagger: .03, clearProps: 'filter' }, 0);
+  if (words.length) tl.from(words, { color: from, duration: .85, ease: 'power2.out', stagger: .03, clearProps: 'color' }, 0);
   if (trigger) ScrollTrigger.create({ trigger, start, once: true, onEnter: () => tl.play() });
   return tl;
 }
@@ -39,7 +39,7 @@ export function liveGradient(el, { loop = true } = {}) {
 export function fadeCopy(el, { delay = 0, trigger = el, start = 'top 88%' } = {}) {
   claim(el);
   const tl = gsap.timeline({ paused: !!trigger, delay });
-  tl.from(el, { opacity: 0, filter: 'blur(10px)', y: 14, duration: 1.1, ease: 'power3.out' });
+  tl.from(el, { opacity: 0, filter: 'blur(6px)', y: 10, duration: .6, ease: 'power3.out' });
   if (trigger) ScrollTrigger.create({ trigger, start, once: true, onEnter: () => tl.play() });
   return tl;
 }
@@ -47,7 +47,7 @@ export function fadeCopy(el, { delay = 0, trigger = el, start = 'top 88%' } = {}
 export function unrollTag(el, { delay = 0, trigger = el, start = 'top 90%' } = {}) {
   claim(el);
   const tl = gsap.timeline({ paused: !!trigger, delay });
-  tl.fromTo(el, { clipPath: 'inset(0 100% 0 0 round 100vw)', opacity: 0 }, { clipPath: 'inset(0 0% 0 0 round 100vw)', opacity: 1, duration: .9, ease: 'expo.out', clearProps: 'clipPath' });
+  tl.fromTo(el, { clipPath: 'inset(0 100% 0 0 round 100vw)', opacity: 0 }, { clipPath: 'inset(0 0% 0 0 round 100vw)', opacity: 1, duration: .6, ease: 'expo.out', clearProps: 'clipPath' });
   if (trigger) ScrollTrigger.create({ trigger, start, once: true, onEnter: () => tl.play() });
   return tl;
 }
@@ -59,12 +59,12 @@ export function initReveals(skip = new Set()) {
 
   // links / buttons under copy
   gsap.utils.toArray('.home-product_link, .home-story_link, .home-testimonials_arrows, .home-product_list-item').forEach((el, i) => {
-    gsap.from(el, { opacity: 0, filter: 'blur(8px)', duration: .9, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+    gsap.from(el, { opacity: 0, filter: 'blur(5px)', duration: .5, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
 
   // press logos: they develop like ink on paper
   const press = gsap.utils.toArray('.home-press_logo');
-  if (press.length) gsap.fromTo(press, { opacity: 0, filter: 'blur(12px) grayscale(1)' }, { opacity: 1, filter: 'blur(0px) grayscale(0)', duration: 1.2, ease: 'power2.out', stagger: .12, clearProps: 'opacity,filter',
+  if (press.length) gsap.fromTo(press, { opacity: 0, filter: 'blur(12px) grayscale(1)' }, { opacity: 1, filter: 'blur(0px) grayscale(0)', duration: .7, ease: 'power2.out', stagger: .07, clearProps: 'opacity,filter',
     onComplete: () => press.forEach(e => e.classList.add('is-in')),   // hover transitions only after the reveal, so CSS never fights GSAP
     scrollTrigger: { trigger: '.home-press_list', start: 'top 88%', once: true } });
 

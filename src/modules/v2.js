@@ -57,7 +57,7 @@ function lab() {
   if (REDUCED) { layers.forEach(l => l?.setReveal(1)); return; }
   cards.forEach((card, i) => {
     const l = layers[i], tl = gsap.timeline({ paused: true });
-    tl.from(card, { opacity: 0, filter: 'blur(12px)', duration: 1.1, ease: 'power3.out', clearProps: 'filter' }, (i % 2) * .12);
+    tl.from(card, { opacity: 0, filter: 'blur(8px)', duration: .65, ease: 'power3.out', clearProps: 'filter' }, (i % 2) * .08);
     if (l) { const o = { r: 0 }; tl.to(o, { r: 1, duration: 2.6, ease: 'power2.out', onUpdate: () => l.setReveal(o.r) }, .15 + (i % 2) * .12); }
     const tag = card.querySelector('.tag'), link = card.querySelector('.v2-link');
     const title = card.querySelector('.v2-lab_title'), text = card.querySelector('.v2-lab_text');
@@ -73,7 +73,7 @@ function stats() {
   const cards = gsap.utils.toArray('.v2-stat'); if (!cards.length || REDUCED) return;
   const grid = document.querySelector('.v2-stats_grid');
   const tl = gsap.timeline({ paused: true });
-  tl.from(cards, { opacity: 0, filter: 'blur(12px)', duration: 1.1, ease: 'power3.out', stagger: .1, clearProps: 'filter' }, 0);
+  tl.from(cards, { opacity: 0, filter: 'blur(8px)', duration: .65, ease: 'power3.out', stagger: .06, clearProps: 'filter' }, 0);
   cards.forEach((c, i) => {
     const n = c.querySelector('.v2-stat_number'), dot = c.querySelector('.v2-dot');
     const cn = n && countTo(n, { trigger: null, duration: 2 + (i ? 0 : .4) }); if (cn) tl.add(cn, .1 + i * .1);
