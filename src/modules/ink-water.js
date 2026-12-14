@@ -194,7 +194,7 @@ export function initWaterHero(hero, { intro = false, inkSel = '.home-hero_ink', 
     if (main) hero.classList.add('is-ink-live');   // other hosts show the canvas only once it has drawn (see frame)
   }
 
-  let vel, dye, div, curlT, prs, bloomA, bloomB, aspect = 1, VS = 1, ITER = 20, useBloom = true, quality = 1.25, forceLow = false;
+  let vel, dye, div, curlT, prs, velT, bloomA, bloomB, aspect = 1, VS = 1, ITER = 20, useBloom = true, quality = 1.25, forceLow = false;
   function allocate() {
     const dpr = Math.min(devicePixelRatio || 1, quality);
     canvas.width = Math.max(2, Math.round(canvas.clientWidth * dpr)); canvas.height = Math.max(2, Math.round(canvas.clientHeight * dpr));
@@ -203,7 +203,7 @@ export function initWaterHero(hero, { intro = false, inkSel = '.home-hero_ink', 
     const low = forceLow || innerWidth < 820 || matchMedia('(hover: none)').matches;
     const simBase = low ? 112 : 192; VS = simBase / 256; ITER = low ? 14 : 20; useBloom = useBloom && !low;
     const [sw, sh] = size(simBase), [dw, dh] = size(low ? 448 : 896), [bw, bh] = size(150);
-    vel = dbl(sw, sh); dye = dbl(dw, dh); div = fbo(sw, sh); curlT = fbo(sw, sh); prs = dbl(sw, sh); bloomA = fbo(bw, bh); bloomB = fbo(bw, bh);
+    vel = dbl(sw, sh); dye = dbl(dw, dh); div = fbo(sw, sh); curlT = fbo(sw, sh); prs = dbl(sw, sh); velT = fbo(sw, sh); bloomA = fbo(bw, bh); bloomB = fbo(bw, bh);
     if (!vel.good || !dye.good) ok = false;
   }
 
@@ -296,10 +296,19 @@ export function initWaterHero(hero, { intro = false, inkSel = '.home-hero_ink', 
     calmRect = [(r.left + r.width / 2 - c.left) / c.width, 1 - (r.top + r.height / 2 - c.top) / c.height, Math.max(.15, r.width / c.width * .62), Math.max(.15, r.height / c.height * .8)];
   }
   const PAPER = hex(paper), DEEP_T = hex(deep[0]), DEEP_B = hex(deep[1]);
+  // the art is pushed by a gaussian-softened copy of the velocity: the raw field carries grid-sized ripples
+  // that cut the inks' edges into a saw-tooth. vel.write is free until the next step, so it holds the result
+  function smoothVel() {
+    const u = use('blur'); gl.uniform2f(u.texel, vel.tx, vel.ty);
+    gl.uniform1i(u.uTex, vel.read.bind(0)); gl.uniform2f(u.dir, vel.tx, 0); blit(velT);
+    gl.uniform1i(u.uTex, velT.bind(0)); gl.uniform2f(u.dir, 0, vel.ty); blit(vel.write);
+    return vel.write;
+  }
   function render() {
     if (useBloom) bloom();
+    const velS = smoothVel();
     const u = use('display'); gl.uniform2f(u.texel, dye.tx, dye.ty);
-    gl.uniform1i(u.uDye, dye.read.bind(0)); gl.uniform1i(u.uBloom, bloomA.bind(1)); gl.uniform1i(u.uVel, vel.read.bind(2));
+    gl.uniform1i(u.uDye, dye.read.bind(0)); gl.uniform1i(u.uBloom, bloomA.bind(1)); gl.uniform1i(u.uVel, velS.bind(2));
     gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, art); gl.uniform1i(u.uArt, 3);
     gl.uniform2f(u.res, canvas.width, canvas.height); gl.uniform2f(u.velTexel, vel.tx, vel.ty); gl.uniform1f(u.push, CFG.push);
     gl.uniform1f(u.bleed, S.bleed); gl.uniform1f(u.maxD, Math.hypot(aspect * .5, .5)); gl.uniform1f(u.aspect, aspect);
