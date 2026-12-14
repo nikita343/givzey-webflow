@@ -1,6 +1,6 @@
 // Turns a static ink <img> into a living layer: slow liquid drift, a "bloom" reveal, and a
 // cursor that stirs the ink (pushes it aside and makes it glow) while hovering the card it lives in.
-import { REDUCED } from '../base.js';
+import { REDUCED, bestSrc } from '../base.js';
 
 const VS = `attribute vec2 p; varying vec2 vUv; void main(){ vUv=p*.5+.5; gl_Position=vec4(p,0.,1.); }`;
 const FS = `precision mediump float; varying vec2 vUv;
@@ -64,7 +64,7 @@ export function inkLayer(img, { host, origin = [0, 1], flow = 1, opaque = false,
     ready();
   };
   let ready; const whenReady = new Promise(r => { ready = r; });
-  im.src = img.currentSrc || img.src;
+  im.src = bestSrc(img, img.offsetWidth, 1.75);   // the canvas renders at up to 1.75x
 
   // hover tracking on the host card
   if (host && !REDUCED && matchMedia('(hover: hover)').matches) {

@@ -2,7 +2,7 @@
 // drives (1) a velocity field that pushes the artwork around when the cursor moves through it and
 // (2) a luminous blue ink trail. The same shader runs the loader reveal: ink bleeds outward from the
 // centre of the screen, uncovering the hero.
-import { REDUCED } from '../base.js';
+import { REDUCED, bestSrc } from '../base.js';
 
 const VERT = `precision highp float; attribute vec2 aPos; varying vec2 vUv,vL,vR,vT,vB; uniform vec2 texel;
   void main(){ vUv=aPos*.5+.5; vL=vUv-vec2(texel.x,0.); vR=vUv+vec2(texel.x,0.); vT=vUv+vec2(0.,texel.y); vB=vUv-vec2(0.,texel.y); gl_Position=vec4(aPos,0.,1.); }`;
@@ -70,7 +70,7 @@ const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const corsCopy = img => new Promise(res => {
   const c = new Image(); c.crossOrigin = 'anonymous'; c.decoding = 'async';
   c.onload = () => res(c); c.onerror = () => res(null);
-  c.src = img.currentSrc || img.src;
+  c.src = bestSrc(img, img.offsetWidth, 1.5);   // the composite canvas is at most 1.5x
 });
 export async function composite(hero, imgs, w, h) {
   // inks positioned off-screen on phones are lazy and would never load: force them, and never wait forever
