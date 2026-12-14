@@ -64,7 +64,7 @@ export function initSecondary() {
     media.forEach(m => { claim(m); bloom(m); });
     if (units.length) {
       units.forEach(claim);
-      gsap.set(units, { opacity: 0, y: 24, filter: 'blur(10px)' });
+      gsap.set(units, { opacity: 0, y: 16, filter: 'blur(6px)' });
       // numbers sit at 0 from the start (prepared now, played on arrival): never the final value first
       units.forEach(u => { pendingUnits.add(u); u.querySelectorAll(NUM).forEach(n => { n._gzCount = countTo(n, { trigger: null, paused: true, duration: 1.8 }); }); });
       ScrollTrigger.batch(units, { start: 'top 90%', once: true, interval: .1, onEnter: batch => arrive(batch) });
@@ -76,25 +76,25 @@ export function initSecondary() {
 // cards arrive in a soft stagger, their numbers count, their icon blooms
 function arrive(batch, delay = 0) {
   batch.forEach(u => pendingUnits.delete(u));
-  gsap.to(batch, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, ease: 'power3.out', stagger: .08, delay, clearProps: 'filter,transform' });
+  gsap.to(batch, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .6, ease: 'power3.out', stagger: .05, delay, clearProps: 'filter,transform' });
   batch.forEach((u, i) => u.querySelectorAll(NUM).forEach(n => n._gzCount?.delay(delay + .1 + i * .08).play()));
   const icons = batch.flatMap(u => [...u.querySelectorAll(ICON)].slice(0, 2));
-  if (icons.length) gsap.from(icons, { scale: .6, opacity: 0, duration: .8, ease: 'back.out(2)', stagger: .08, delay: delay + .15, clearProps: 'transform,opacity' });
+  if (icons.length) gsap.from(icons, { scale: .6, opacity: 0, duration: .5, ease: 'back.out(2)', stagger: .05, delay: delay + .1, clearProps: 'transform,opacity' });
 }
 
 // copy: develops from blur; inline elements cannot move, so they only fade
 function develop(el) {
   const inline = inlineLike(el);
   const tl = gsap.timeline({ paused: true });
-  tl.from(el, { opacity: 0, filter: 'blur(10px)', y: inline ? 0 : 14, duration: 1.05, ease: 'power3.out', clearProps: 'filter,transform' });
+  tl.from(el, { opacity: 0, filter: 'blur(6px)', y: inline ? 0 : 10, duration: .6, ease: 'power3.out', clearProps: 'filter,transform' });
   watch(el, 'top 90%', () => tl.play());
 }
 
 // visuals: a lens opening, the picture settles from a slight zoom
 function bloom(el) {
   const tl = gsap.timeline({ paused: true });
-  tl.fromTo(el, { clipPath: 'inset(7% 6% 7% 6% round 2rem)', opacity: 0, filter: 'blur(14px)', scale: 1.04 },
-    { clipPath: 'inset(0% 0% 0% 0% round 0rem)', opacity: 1, filter: 'blur(0px)', scale: 1, duration: 1.5, ease: 'expo.out', clearProps: 'clipPath,filter,transform' });
+  tl.fromTo(el, { clipPath: 'inset(7% 6% 7% 6% round 2rem)', opacity: 0, filter: 'blur(8px)', scale: 1.04 },
+    { clipPath: 'inset(0% 0% 0% 0% round 0rem)', opacity: 1, filter: 'blur(0px)', scale: 1, duration: .9, ease: 'expo.out', clearProps: 'clipPath,filter,transform' });
   watch(el, 'top 88%', () => tl.play());
 }
 

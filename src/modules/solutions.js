@@ -13,7 +13,7 @@ import { claim } from './reveal.js';
 import { REDUCED } from '../base.js';
 
 const once = (trigger, start, tl) => ScrollTrigger.create({ trigger, start, once: true, onEnter: () => tl.play() });
-const develop = { opacity: 0, y: 24, filter: 'blur(12px)', duration: 1, ease: 'power3.out', clearProps: 'filter,transform' };
+const develop = { opacity: 0, y: 16, filter: 'blur(6px)', duration: .6, ease: 'power3.out', clearProps: 'filter,transform' };
 const num = (el, a) => parseFloat(el.getAttribute(a)) || 0;
 const isPattern = el => /url\(/.test(el.getAttribute('fill') || '');
 

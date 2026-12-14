@@ -167,7 +167,7 @@ function pyramid() {
   ScrollTrigger.create({ trigger: box, start: 'top 72%', once: true, onEnter: () => tl.play() });
 
   const cards = box.parentElement.querySelectorAll('.veo-meet_card');
-  if (cards.length) gsap.from(cards, { opacity: 0, filter: 'blur(12px)', duration: 1.1, ease: 'power3.out', stagger: .14, clearProps: 'filter', scrollTrigger: { trigger: box, start: 'top 72%', once: true } });
+  if (cards.length) gsap.from(cards, { opacity: 0, filter: 'blur(8px)', duration: .65, ease: 'power3.out', stagger: .08, clearProps: 'filter', scrollTrigger: { trigger: box, start: 'top 72%', once: true } });
   const chip = box.parentElement.querySelector('.veo-meet_chip');
   if (chip) gsap.from(chip, { opacity: 0, scale: .8, duration: .8, ease: 'back.out(2)', delay: .6, scrollTrigger: { trigger: chip, start: 'top 92%', once: true } });
 }
@@ -206,10 +206,10 @@ function capabilities() {
   const cards = gsap.utils.toArray('.veo-cap_card, .product-cap_card, .gap-use_card'); if (!cards.length || REDUCED) return;
   gsap.set(cards, { opacity: 0, filter: 'blur(10px)' });
   ScrollTrigger.batch(cards, { start: 'top 92%', once: true, interval: .12,
-    onEnter: batch => gsap.to(batch, { opacity: 1, filter: 'blur(0px)', duration: .9, ease: 'power2.out', stagger: .07, clearProps: 'filter' }) });
+    onEnter: batch => gsap.to(batch, { opacity: 1, filter: 'blur(0px)', duration: .55, ease: 'power2.out', stagger: .05, clearProps: 'filter' }) });
   gsap.utils.toArray('.veo-cap_group-head').forEach(h => {
     gsap.fromTo(h, { '--gz-line': 0 }, { '--gz-line': 1, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
-    gsap.from(h.children, { opacity: 0, filter: 'blur(8px)', duration: .8, stagger: .08, ease: 'power2.out', clearProps: 'filter', scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
+    gsap.from(h.children, { opacity: 0, filter: 'blur(5px)', duration: .5, stagger: .05, ease: 'power2.out', clearProps: 'filter', scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
   });
 }
 
@@ -309,7 +309,7 @@ function proof() {
   let sx = null;
   slider.addEventListener('pointerdown', e => { sx = e.clientX; });
   slider.addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) go(active + (dx < 0 ? 1 : -1)); });
-  if (!REDUCED) gsap.from(slides, { opacity: 0, filter: 'blur(12px)', duration: 1.1, ease: 'power3.out', stagger: .1, clearProps: 'filter,opacity', scrollTrigger: { trigger: slider, start: 'top 82%', once: true } });
+  if (!REDUCED) gsap.from(slides, { opacity: 0, filter: 'blur(8px)', duration: .65, ease: 'power3.out', stagger: .06, clearProps: 'filter,opacity', scrollTrigger: { trigger: slider, start: 'top 82%', once: true } });
 }
 
 /* ---------- FAQ: one answer open at a time ---------- */
@@ -334,7 +334,7 @@ function faq() {
       btn.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); btn.click(); } });
       return set;
     });
-    if (!REDUCED && !isStatic()) gsap.from(items, { opacity: 0, filter: 'blur(8px)', duration: .8, ease: 'power2.out', stagger: .08, clearProps: 'filter', scrollTrigger: { trigger: list, start: 'top 85%', once: true } });
+    if (!REDUCED && !isStatic()) gsap.from(items, { opacity: 0, filter: 'blur(5px)', duration: .5, ease: 'power2.out', stagger: .05, clearProps: 'filter', scrollTrigger: { trigger: list, start: 'top 85%', once: true } });
   });
 }
 
